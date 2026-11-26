@@ -186,40 +186,53 @@ public class ClubService {
         }
     }
 
-    public List<Map<String, Object>> getSolicitudesClub(String email) {
+    
+public List<Map<String, Object>> getSolicitudesClub(String email) {
 
-        var usuario = usuarioRepository.buscarPorEmail(email)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+    var usuario = usuarioRepository.buscarPorEmail(email)
+            .orElseThrow(() ->
+                    new RuntimeException("Usuario no encontrado"));
 
-        // ✅ obtener club del usuario
-        Object[] panel = (Object[]) clubRepository.getPanelClubData(usuario.getId());
+    Object panel = clubRepository.getPanelClubData(usuario.getId());
 
-        Long clubId = ((Number) panel[0]).longValue();
-
-        List<Object[]> results = clubRepository.getSolicitudesByClub(clubId);
-
-        List<Map<String, Object>> response = new ArrayList<>();
-
-        for (Object[] row : results) {
-
-            Map<String, Object> item = new HashMap<>();
-
-            item.put("id", row[0]);
-            item.put("rol", row[1]);
-            item.put("estado", row[2]);
-            item.put("mensaje", row[3]);
-            item.put("nombre", row[4]);
-            item.put("edad", row[5]);
-            item.put("peso", row[6]);
-            item.put("estatura", row[7]);
-            item.put("experiencia", row[8]);
-            item.put("especialidad", row[9]);
-
-            response.add(item);
-        }
-
-        return response;
+    if (!(panel instanceof Map<?, ?> panelData)) {
+        throw new RuntimeException("No se encontró el club del usuario");
     }
+
+    Object id = panelData.get("id");
+
+    if (!(id instanceof Number numero)) {
+        throw new RuntimeException("Identificador del club inválido");
+    }
+
+    Long clubId = numero.longValue();
+
+    List<Object[]> results =
+            clubRepository.getSolicitudesByClub(clubId);
+
+    List<Map<String, Object>> response = new ArrayList<>();
+
+    for (Object[] row : results) {
+
+        Map<String, Object> item = new HashMap<>();
+
+        item.put("id", row[0]);
+        item.put("rol", row[1]);
+        item.put("estado", row[2]);
+        item.put("mensaje", row[3]);
+        item.put("nombre", row[4]);
+        item.put("edad", row[5]);
+        item.put("peso", row[6]);
+        item.put("estatura", row[7]);
+        item.put("experiencia", row[8]);
+        item.put("especialidad", row[9]);
+
+        response.add(item);
+    }
+
+    return response;
+}
+
 
     @Transactional
     public void resolverSolicitud(Long solicitudId, String accion, String email) {
