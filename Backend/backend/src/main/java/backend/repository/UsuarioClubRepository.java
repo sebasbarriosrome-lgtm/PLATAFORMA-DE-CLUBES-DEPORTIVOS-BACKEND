@@ -16,7 +16,7 @@ public interface UsuarioClubRepository extends JpaRepository<UsuarioClub, Long> 
     @Query("SELECT uc FROM UsuarioClub uc WHERE uc.usuarioId = (SELECT u.id FROM Usuario u WHERE u.email = :email)")
     List<UsuarioClub> findByUsuarioEmail(@Param("email") String email);
 
-    @Query("SELECT uc FROM UsuarioClub uc WHERE uc.usuarioId = (SELECT u.id FROM Usuario u WHERE u.email = :email) LIMIT 1")
+    @Query("SELECT uc FROM UsuarioClub uc WHERE uc.usuarioId = (SELECT u.id FROM Usuario u WHERE u.email = :email)")
     Optional<UsuarioClub> findFirstByUsuarioEmail(@Param("email") String email);
 
     @Query(value = "SELECT uc.id, c.nombre AS clubName, uc.rol, uc.estado, uc.created_at " +
