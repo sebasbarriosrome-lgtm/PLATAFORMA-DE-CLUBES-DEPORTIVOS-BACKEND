@@ -1,4 +1,4 @@
-
+﻿
 name: SonarQube Backend
 
 on:
@@ -29,17 +29,17 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-          cache-dependency-path: Backend/backend/pom.xml
+          cache-dependency-path: pom.xml
 
       - name: Autenticar SonarQube
         uses: SonarSource/sonarqube-auth-action@v1.2
         id: auth
 
       - name: Compilar y analizar backend
-        working-directory: Backend/backend
         run: >
           mvn -B clean verify
           org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
           -DskipTests
           -Dsonar.organization=sebasbarriosrome-lgtm
           -Dsonar.projectKey=sebasbarriosrome-lgtm_PLATAFORMA-DE-CLUBES-DEPORTIVOS-BACKEND
+
